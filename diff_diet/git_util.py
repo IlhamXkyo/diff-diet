@@ -1,6 +1,5 @@
 """Git interaction utilities and subprocess runner."""
 
-import os
 import subprocess
 import sys
 from typing import List, Optional, Tuple

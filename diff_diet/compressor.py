@@ -89,8 +89,19 @@ class DiffCompressor:
 
     def _shrink_hunk_context(self, hunk: Hunk) -> Hunk:
         """Trims excessive leading, trailing, and internal context lines in a hunk."""
-        if not hunk.lines or self.max_context_lines <= 0:
+        if not hunk.lines:
             return hunk
+        if self.max_context_lines == 0:
+            non_ctx = [line for line in hunk.lines if line.origin != " "]
+            return Hunk(
+                header=hunk.header,
+                old_start=hunk.old_start,
+                old_count=hunk.old_count,
+                new_start=hunk.new_start,
+                new_count=hunk.new_count,
+                func_context=hunk.func_context,
+                lines=non_ctx,
+            )
 
         new_lines: List[DiffLine] = []
         i = 0

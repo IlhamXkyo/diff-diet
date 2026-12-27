@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Token-budgeted Git diff optimizer and noise compressor for LLMs, AI agents, and code review."
 readme = "README.md"
 authors = [
-    { name = "IlhamXkyo", email = "xanderilham4@gmail.com" }
+    { name = "IlhamXkyo", email = "IlhamXkyo@users.noreply.github.com" }
 ]
 license = { text = "MIT" }
 requires-python = ">=3.8"
